@@ -1,97 +1,203 @@
-This is a new [**React Native**](https://reactnative.dev) project, bootstrapped using [`@react-native-community/cli`](https://github.com/react-native-community/cli).
+# MovieMate - Movie Discovery and Booking App
 
-# Getting Started
+A React Native app built with TypeScript for discovering movies, watching trailers, and booking seats. The app uses The Movie Database (TMDb) API for movie data and features a modern, responsive UI.
 
-> **Note**: Make sure you have completed the [Set Up Your Environment](https://reactnative.dev/docs/set-up-your-environment) guide before proceeding.
+## Features
 
-## Step 1: Start Metro
+- 🎬 **Movie Discovery**: Browse upcoming movies with beautiful cards
+- 🔍 **Search**: Search for movies with debounced input
+- 📱 **Movie Details**: View detailed information, genres, and overview
+- 🎥 **Trailer Player**: Watch movie trailers in full-screen
+- 🎫 **Seat Selection**: Interactive seat map for booking (UI only)
+- 🎨 **Modern UI**: Clean, responsive design with smooth animations
 
-First, you will need to run **Metro**, the JavaScript build tool for React Native.
+## Tech Stack
 
-To start the Metro dev server, run the following command from the root of your React Native project:
+- **React Native** 0.82.1
+- **TypeScript** for type safety
+- **React Navigation v6** for navigation
+- **Axios** for API calls
+- **TMDb API** for movie data
+- **React Native YouTube Iframe** for trailer playback
+- **React Native Vector Icons** for icons
+- **React Native Linear Gradient** for gradients
 
-```sh
-# Using npm
-npm start
+## Prerequisites
 
-# OR using Yarn
-yarn start
+- Node.js >= 20
+- React Native CLI
+- iOS Simulator (for iOS development)
+- Android Studio (for Android development)
+
+## Setup Instructions
+
+### 1. Install Dependencies
+
+```bash
+npm install
 ```
 
-## Step 2: Build and run your app
+### 2. iOS Setup
 
-With Metro running, open a new terminal window/pane from the root of your React Native project, and use one of the following commands to build and run your Android or iOS app:
-
-### Android
-
-```sh
-# Using npm
-npm run android
-
-# OR using Yarn
-yarn android
+```bash
+cd ios && pod install && cd ..
 ```
 
-### iOS
+### 3. Environment Configuration
 
-For iOS, remember to install CocoaPods dependencies (this only needs to be run on first clone or after updating native deps).
+Create a `.env` file in the root directory:
 
-The first time you create a new project, run the Ruby bundler to install CocoaPods itself:
-
-```sh
-bundle install
+```env
+TMDB_API_KEY=your_tmdb_api_key_here
 ```
 
-Then, and every time you update your native dependencies, run:
+To get a TMDb API key:
+1. Visit [TMDb](https://www.themoviedb.org/settings/api)
+2. Create an account
+3. Request an API key
+4. Add the key to your `.env` file
 
-```sh
-bundle exec pod install
-```
+### 4. Run the App
 
-For more information, please visit [CocoaPods Getting Started guide](https://guides.cocoapods.org/using/getting-started.html).
-
-```sh
-# Using npm
+#### iOS
+```bash
 npm run ios
-
-# OR using Yarn
-yarn ios
 ```
 
-If everything is set up correctly, you should see your new app running in the Android Emulator, iOS Simulator, or your connected device.
+#### Android
+```bash
+npm run android
+```
 
-This is one way to run your app — you can also build it directly from Android Studio or Xcode.
+#### Both Platforms
+```bash
+npm run run:all
+```
 
-## Step 3: Modify your app
+## Project Structure
 
-Now that you have successfully run the app, let's make changes!
+```
+src/
+├── api/
+│   └── tmdb.ts              # TMDb API integration
+├── components/
+│   ├── MovieCard.tsx        # Movie card component
+│   ├── GenreTag.tsx         # Genre tag component
+│   ├── SearchInput.tsx      # Search input with debounce
+│   ├── SeatMap.tsx          # Seat selection component
+│   ├── TrailerPlayer.tsx    # YouTube trailer player
+│   └── index.ts             # Component exports
+├── navigation/
+│   └── AppNavigator.tsx     # Navigation configuration
+├── screens/
+│   ├── MovieListScreen.tsx  # Upcoming movies list
+│   ├── MovieDetailScreen.tsx # Movie details
+│   ├── TrailerPlayerScreen.tsx # Full-screen trailer
+│   ├── SearchScreen.tsx     # Movie search
+│   ├── SeatMappingScreen.tsx # Seat selection
+│   └── index.ts             # Screen exports
+├── types/
+│   └── index.ts             # TypeScript type definitions
+└── utils/                   # Utility functions
+```
 
-Open `App.tsx` in your text editor of choice and make some changes. When you save, your app will automatically update and reflect these changes — this is powered by [Fast Refresh](https://reactnative.dev/docs/fast-refresh).
+## Navigation Structure
 
-When you want to forcefully reload, for example to reset the state of your app, you can perform a full reload:
+- **Bottom Tabs**:
+  - Home → Movie List
+  - Search → Movie Search
+  - Tickets → Seat Selection
 
-- **Android**: Press the <kbd>R</kbd> key twice or select **"Reload"** from the **Dev Menu**, accessed via <kbd>Ctrl</kbd> + <kbd>M</kbd> (Windows/Linux) or <kbd>Cmd ⌘</kbd> + <kbd>M</kbd> (macOS).
-- **iOS**: Press <kbd>R</kbd> in iOS Simulator.
+- **Stack Navigation**:
+  - Movie List → Movie Detail → Trailer Player
+  - Search → Movie Detail
+  - Tickets → Seat Selection
 
-## Congratulations! :tada:
+## API Endpoints Used
 
-You've successfully run and modified your React Native App. :partying_face:
+- `GET /movie/upcoming` - Get upcoming movies
+- `GET /movie/{id}` - Get movie details
+- `GET /movie/{id}/images` - Get movie images
+- `GET /movie/{id}/videos` - Get movie videos/trailers
+- `GET /search/movie` - Search movies
 
-### Now what?
+## Key Features Implementation
 
-- If you want to add this new React Native code to an existing application, check out the [Integration guide](https://reactnative.dev/docs/integration-with-existing-apps).
-- If you're curious to learn more about React Native, check out the [docs](https://reactnative.dev/docs/getting-started).
+### Movie Discovery
+- Fetches upcoming movies from TMDb
+- Displays movies in a responsive grid
+- Pull-to-refresh functionality
+- Infinite scroll loading
 
-# Troubleshooting
+### Search
+- Debounced search input (300ms delay)
+- Real-time search results
+- Empty state handling
 
-If you're having issues getting the above steps to work, see the [Troubleshooting](https://reactnative.dev/docs/troubleshooting) page.
+### Movie Details
+- Comprehensive movie information
+- Genre tags
+- Runtime, rating, and release date
+- Action buttons for trailer and tickets
 
-# Learn More
+### Trailer Player
+- YouTube iframe integration
+- Autoplay functionality
+- Auto-close on video end
+- Full-screen modal presentation
 
-To learn more about React Native, take a look at the following resources:
+### Seat Selection
+- Interactive seat map
+- Different seat types (Regular, VIP, Unavailable)
+- Real-time price calculation
+- Selection state management
 
-- [React Native Website](https://reactnative.dev) - learn more about React Native.
-- [Getting Started](https://reactnative.dev/docs/environment-setup) - an **overview** of React Native and how setup your environment.
-- [Learn the Basics](https://reactnative.dev/docs/getting-started) - a **guided tour** of the React Native **basics**.
-- [Blog](https://reactnative.dev/blog) - read the latest official React Native **Blog** posts.
-- [`@facebook/react-native`](https://github.com/facebook/react-native) - the Open Source; GitHub **repository** for React Native.
+## Styling
+
+The app uses a consistent design system with:
+- Primary color: #E50914 (Netflix red)
+- Typography: System fonts with proper hierarchy
+- Spacing: 8px grid system
+- Shadows and elevation for depth
+- Responsive layouts for different screen sizes
+
+## Development
+
+### Code Quality
+- TypeScript for type safety
+- ESLint for code linting
+- Prettier for code formatting
+- Modular component architecture
+
+### Performance
+- FlatList for efficient list rendering
+- Image optimization
+- Debounced search input
+- Lazy loading for movie lists
+
+## Contributing
+
+1. Fork the repository
+2. Create a feature branch
+3. Make your changes
+4. Add tests if applicable
+5. Submit a pull request
+
+## License
+
+This project is for educational purposes. Please respect TMDb's terms of service when using their API.
+
+## Troubleshooting
+
+### Common Issues
+
+1. **Metro bundler issues**: Clear cache with `npx react-native start --reset-cache`
+2. **iOS build issues**: Clean and rebuild with `cd ios && xcodebuild clean && cd ..`
+3. **Android build issues**: Clean with `cd android && ./gradlew clean && cd ..`
+4. **API key issues**: Ensure your `.env` file is properly configured
+
+### Getting Help
+
+- Check React Native documentation
+- Review TMDb API documentation
+- Check GitHub issues for similar problems
