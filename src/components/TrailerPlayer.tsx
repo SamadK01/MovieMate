@@ -1,14 +1,5 @@
 import React, { useState, useEffect, useCallback } from 'react';
-import {
-  View,
-  StyleSheet,
-  TouchableOpacity,
-  Text,
-  ActivityIndicator,
-  SafeAreaView,
-  Platform,
-  StatusBar,
-} from 'react-native';
+import { View, StyleSheet, TouchableOpacity, Text, ActivityIndicator, SafeAreaView, Platform, StatusBar } from 'react-native';
 import YoutubePlayer from 'react-native-youtube-iframe';
 import Icon from 'react-native-vector-icons/Ionicons';
 import { TrailerPlayerProps } from '../types';
@@ -24,19 +15,10 @@ const TrailerPlayer: React.FC<TrailerPlayerProps> = ({ movieId, onClose }) => {
     try {
       setLoading(true);
       setError(null);
-
       const videos = await tmdbApi.getMovieVideos(movieId);
-
-      // Find the first official trailer
-      const trailer = videos.results.find(
-        video => video.type === 'Trailer' && video.official && video.site === 'YouTube'
-      );
-
-      if (trailer) {
-        setVideoKey(trailer.key);
-      } else {
-        setError('No trailer available for this movie');
-      }
+      const trailer = videos.results.find(video => video.type === 'Trailer' && video.official && video.site === 'YouTube');
+      if (trailer) setVideoKey(trailer.key);
+      else setError('No trailer available for this movie');
     } catch (err) {
       console.error('Error fetching trailer:', err);
       setError('Failed to load trailer');
@@ -50,10 +32,7 @@ const TrailerPlayer: React.FC<TrailerPlayerProps> = ({ movieId, onClose }) => {
   }, [fetchTrailer]);
 
   const handleStateChange = (state: string) => {
-    // Auto-close when video ends
-    if (state === 'ended') {
-      onClose();
-    }
+    if (state === 'ended') onClose();
   };
 
   if (loading) {
@@ -77,7 +56,7 @@ const TrailerPlayer: React.FC<TrailerPlayerProps> = ({ movieId, onClose }) => {
       <View style={styles.container}>
         <View style={styles.header}>
           <TouchableOpacity onPress={onClose} style={styles.closeButton}>
-            <Text style={styles.closeButtonText}>✕</Text>
+            <Text style={styles.closeButtonText}>Done</Text>
           </TouchableOpacity>
         </View>
         <View style={styles.errorContainer}>

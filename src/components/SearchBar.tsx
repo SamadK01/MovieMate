@@ -1,23 +1,15 @@
 import React, { useState } from 'react';
-import {
-  View,
-  TextInput,
-  StyleSheet,
-  TouchableOpacity,
-  SafeAreaView,
-  Platform,
-  StatusBar,
-} from 'react-native';
+import { View, TextInput, StyleSheet, TouchableOpacity, SafeAreaView, Platform, StatusBar } from 'react-native';
 import Icon from 'react-native-vector-icons/Ionicons';
 import { Colors, Typography, Spacing, BorderRadius, Shadows } from '../theme';
 
-export interface SearchBarProps {
+interface SearchBarProps {
   placeholder?: string;
   onSearch: (query: string) => void;
   onClear?: () => void;
 }
 
-const SearchBar: React.FC<SearchBarProps> = ({ 
+const SearchBar: React.FC<SearchBarProps> = ({
   placeholder = 'TV shows, movies and more',
   onSearch,
   onClear

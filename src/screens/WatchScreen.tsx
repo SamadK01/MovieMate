@@ -35,33 +35,23 @@ const WatchScreen: React.FC = () => {
 
   const loadMovies = useCallback(async (pageNum: number = 1, isRefresh: boolean = false) => {
     try {
-      if (isRefresh) {
-        setRefreshing(true);
-      } else {
-        setLoading(true);
-      }
+      if (isRefresh) setRefreshing(true);
+      else setLoading(true);
 
-      console.log('Loading movies for page:', pageNum);
       const response = await tmdbApi.getUpcomingMovies(pageNum);
-      console.log('Movies response:', response);
 
       if (isRefresh || pageNum === 1) {
         setMovies(response.results);
-        if (!isSearching) {
-          setOriginalMovies(response.results);
-        }
+        if (!isSearching) setOriginalMovies(response.results);
       } else {
         setMovies(prev => [...prev, ...response.results]);
-        if (!isSearching) {
-          setOriginalMovies(prev => [...prev, ...response.results]);
-        }
+        if (!isSearching) setOriginalMovies(prev => [...prev, ...response.results]);
       }
 
       setPage(pageNum);
       setHasMore(pageNum < response.total_pages);
     } catch (error) {
       console.error('Error loading movies:', error);
-      // Add fallback data for testing
       if (pageNum === 1) {
         setMovies([
           {
@@ -129,9 +119,7 @@ const WatchScreen: React.FC = () => {
   };
 
   const handleLoadMore = () => {
-    if (!loading && hasMore) {
-      loadMovies(page + 1);
-    }
+    if (!loading && hasMore) loadMovies(page + 1);
   };
 
   const handleMoviePress = (movieId: number) => {
@@ -141,7 +129,6 @@ const WatchScreen: React.FC = () => {
   const handleSearchIconPress = () => {
     setShowSearchInput(!showSearchInput);
     if (showSearchInput) {
-      // Clear search when hiding input
       setSearchQuery('');
       setIsSearching(false);
       setMovies(originalMovies);
@@ -160,7 +147,6 @@ const WatchScreen: React.FC = () => {
     try {
       setIsSearching(true);
       setLoading(true);
-
       const response = await tmdbApi.searchMovies({ query });
       setMovies(response.results);
     } catch (error) {
@@ -177,7 +163,6 @@ const WatchScreen: React.FC = () => {
 
   const renderFooter = () => {
     if (!loading || page === 1) return null;
-
     return (
       <View style={styles.footerLoader}>
         <ActivityIndicator size="small" color={Colors.primary} />
@@ -207,7 +192,7 @@ const WatchScreen: React.FC = () => {
                 placeholderTextColor={Colors.textSecondary}
                 value={searchQuery}
                 onChangeText={handleSearch}
-                autoFocus={true}
+                autoFocus
               />
               <TouchableOpacity onPress={handleSearchIconPress} style={styles.closeButton}>
                 <Icon name="close" size={20} color={Colors.textSecondary} />
@@ -216,10 +201,7 @@ const WatchScreen: React.FC = () => {
           ) : (
             <>
               <Text style={styles.title}>Watch</Text>
-              <TouchableOpacity
-                style={styles.searchIconContainer}
-                onPress={handleSearchIconPress}
-              >
+              <TouchableOpacity style={styles.searchIconContainer} onPress={handleSearchIconPress}>
                 <Icon name="search" size={24} color={Colors.text} />
               </TouchableOpacity>
             </>

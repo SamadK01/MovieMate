@@ -1,11 +1,5 @@
 import React from 'react';
-import {
-  View,
-  Text,
-  TouchableOpacity,
-  StyleSheet,
-  Dimensions,
-} from 'react-native';
+import { View, Text, TouchableOpacity, StyleSheet, Dimensions } from 'react-native';
 import FastImage from 'react-native-fast-image';
 import LinearGradient from 'react-native-linear-gradient';
 import Icon from 'react-native-vector-icons/Ionicons';
@@ -18,9 +12,7 @@ const { width } = Dimensions.get('window');
 const cardWidth = (width - (Spacing.lg * 2) - Spacing.md) / 2;
 
 const MovieCard: React.FC<MovieCardProps> = ({ movie, onPress }) => {
-  const handlePress = () => {
-    onPress(movie.id);
-  };
+  const handlePress = () => onPress(movie.id);
 
   return (
     <TouchableOpacity style={styles.container} onPress={handlePress} activeOpacity={0.9}>
@@ -30,10 +22,7 @@ const MovieCard: React.FC<MovieCardProps> = ({ movie, onPress }) => {
           style={styles.poster as any}
           resizeMode={FastImage.resizeMode.cover}
         />
-        <LinearGradient
-          colors={['transparent', 'rgba(0,0,0,0.8)']}
-          style={styles.gradient}
-        />
+        <LinearGradient colors={['transparent', 'rgba(0,0,0,0.8)']} style={styles.gradient} />
         <View style={styles.ratingContainer}>
           <Icon name="star" size={12} color={Colors.primary} />
           <Text style={styles.rating}>{movie.vote_average.toFixed(1)}</Text>
@@ -43,9 +32,7 @@ const MovieCard: React.FC<MovieCardProps> = ({ movie, onPress }) => {
         <Text style={styles.title} numberOfLines={2}>
           {movie.title}
         </Text>
-        <Text style={styles.releaseDate}>
-          {formatYear(movie.release_date)}
-        </Text>
+        <Text style={styles.releaseDate}>{formatYear(movie.release_date)}</Text>
       </View>
     </TouchableOpacity>
   );
@@ -92,7 +79,7 @@ const styles = StyleSheet.create({
   rating: {
     fontSize: Typography.fontSize.sm,
     color: Colors.text,
-    fontWeight: Typography.fontWeight.semiBold,
+    fontWeight: '600' as const,
     marginLeft: 4,
   },
   content: {
@@ -100,7 +87,7 @@ const styles = StyleSheet.create({
   },
   title: {
     fontSize: Typography.fontSize.base,
-    fontWeight: Typography.fontWeight.semiBold,
+    fontWeight: '600' as const,
     color: Colors.text,
     marginBottom: Spacing.xs,
     lineHeight: Typography.lineHeight.tight * Typography.fontSize.base,
@@ -108,7 +95,7 @@ const styles = StyleSheet.create({
   releaseDate: {
     fontSize: Typography.fontSize.sm,
     color: Colors.textSecondary,
-    fontWeight: Typography.fontWeight.medium,
+    fontWeight: '500' as const,
   },
 });
 

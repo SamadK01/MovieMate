@@ -3,7 +3,7 @@ import { View, Text, StyleSheet } from 'react-native';
 import Icon from 'react-native-vector-icons/Ionicons';
 import { Colors, Typography, Spacing } from '../theme';
 
-export interface TabBarIconProps {
+interface TabBarIconProps {
   name: string;
   focused: boolean;
   label: string;
@@ -12,11 +12,7 @@ export interface TabBarIconProps {
 const TabBarIcon: React.FC<TabBarIconProps> = ({ name, focused, label }) => {
   return (
     <View style={styles.container}>
-      <Icon
-        name={name}
-        size={24}
-        color={focused ? Colors.tabBarActive : Colors.tabBarInactive}
-      />
+      <Icon name={name} size={24} color={focused ? Colors.tabBarActive : Colors.tabBarInactive} />
       <Text
         style={[
           styles.label,

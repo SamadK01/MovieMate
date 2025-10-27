@@ -1,16 +1,10 @@
 import React, { useState, useEffect } from 'react';
-import {
-  View,
-  Text,
-  TouchableOpacity,
-  StyleSheet,
-  Dimensions,
-} from 'react-native';
+import { View, Text, TouchableOpacity, StyleSheet, Dimensions } from 'react-native';
 import FastImage from 'react-native-fast-image';
 import LinearGradient from 'react-native-linear-gradient';
 import { Colors, Typography, Spacing, BorderRadius, Shadows } from '../theme';
 
-export interface CategoryCardProps {
+interface CategoryCardProps {
   title: string;
   imageUrl?: string;
   onPress: () => void;
@@ -23,10 +17,7 @@ const CategoryCard: React.FC<CategoryCardProps> = ({ title, imageUrl, onPress })
   const [imageLoaded, setImageLoaded] = useState(false);
 
   useEffect(() => {
-    // Preload images when component mounts
-    if (imageUrl) {
-      FastImage.preload([{ uri: imageUrl }]);
-    }
+    if (imageUrl) FastImage.preload([{ uri: imageUrl }]);
   }, [imageUrl]);
 
   return (
@@ -40,7 +31,7 @@ const CategoryCard: React.FC<CategoryCardProps> = ({ title, imageUrl, onPress })
               resizeMode={FastImage.resizeMode.cover}
               onLoadStart={() => setImageLoaded(false)}
               onLoadEnd={() => setImageLoaded(true)}
-              onError={() => setImageLoaded(true)} // Show placeholder on error
+              onError={() => setImageLoaded(true)}
             />
             {!imageLoaded && (
               <View style={[styles.image, styles.placeholderImage]}>
@@ -51,10 +42,7 @@ const CategoryCard: React.FC<CategoryCardProps> = ({ title, imageUrl, onPress })
         ) : (
           <View style={styles.placeholderImage} />
         )}
-        <LinearGradient
-          colors={['transparent', 'rgba(0,0,0,0.8)']}
-          style={styles.gradient}
-        />
+        <LinearGradient colors={['transparent', 'rgba(0,0,0,0.8)']} style={styles.gradient} />
         <Text style={styles.title}>{title}</Text>
       </View>
     </TouchableOpacity>
